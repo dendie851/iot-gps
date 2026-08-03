@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT GPS Monitoring Map</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        #map {
+            height: 600px;
+            margin: 0 20px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: calc(100% - 40px);
+        }
+
+        .device-list {
+            padding: 0 20px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .device-list h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .device-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .device-card .device-id {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .device-card .device-info {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .device-card .timestamp {
+            font-size: 11px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online {
+            background: #4caf50;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .connection-status {
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .connection-status.online {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .connection-status.offline {
+            background: #ffebee;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛰️ IoT GPS Monitoring System</h1>
+        <p>Real-time GPS Tracking Dashboard</p>
+    </div>
+
+    <div id="connectionStatus" class="connection-status offline">
+        <span class="status-indicator"></span>
+        <span id="statusText">Connecting...</span>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Active Devices</h3>
+            <div class="value" id="activeDevices">0</div>
+            <div class="label">Online Now</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Records</h3>
+            <div class="value" id="totalRecords">0</div>
+            <div class="label">GPS Points</div>
+        </div>
+        <div class="stat-card">
+            <h3>System Uptime</h3>
+            <div class="value" id="uptime">0s</div>
+            <div class="label">Server Running</div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="device-list">
+        <h2>📱 Device List</h2>
+        <div class="device-grid" id="deviceGrid"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([-6.2088, 106.8456], 13); // Default: Jakarta
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Device markers storage
+        const deviceMarkers = new Map();
+        const deviceData = new Map();
+
+        // Connect to Socket.IO
+        const socket = io('http://localhost:3000', {
+            transports: ['websocket', 'polling']
+        });
+
+        const connectionStatus = document.getElementById('connectionStatus');
+        const statusText = document.getElementById('statusText');
+
+        socket.on('connect', () => {
+            console.log('Connected to server');
+            connectionStatus.className = 'connection-status online';
+            statusText.textContent = 'Connected';
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected from server');
+            connectionStatus.className = 'connection-status offline';
+            statusText.textContent = 'Disconnected';
+        });
+
+        // Listen for GPS updates
+        socket.on('gps_update', (data) => {
+            console.log('GPS Update:', data);
+            updateDevice(data);
+        });
+
+        // Load initial data
+        socket.on('gps_history', (data) => {
+            console.log('Loaded GPS history:', data.length, 'devices');
+            data.forEach(device => updateDevice(device));
+        });
+
+        // Update device on map
+        function updateDevice(data) {
+            const { deviceId, latitude, longitude, speed, battery, timestamp } = data;
+            
+            deviceData.set(deviceId, data);
+
+            const lat = parseFloat(latitude);
+            const lng = parseFloat(longitude);
+
+            if (isNaN(lat) || isNaN(lng)) {
+                console.warn('Invalid coordinates for device:', deviceId);
+                return;
+            }
+
+            // Update or create marker
+            if (deviceMarkers.has(deviceId)) {
+                const marker = deviceMarkers.get(deviceId);
+                marker.setLatLng([lat, lng]);
+                marker.bindPopup(createPopupContent(data)).update();
+            } else {
+                const marker = L.marker([lat, lng])
+                    .addTo(map)
+                    .bindPopup(createPopupContent(data));
+                deviceMarkers.set(deviceId, marker);
+            }
+
+            // Center map on first device
+            if (deviceMarkers.size === 1) {
+                map.setView([lat, lng], 15);
+            }
+
+            // Update device list
+            updateDeviceList();
+            updateStats();
+        }
+
+        function createPopupContent(data) {
+            return `
+                <div style="font-family: Arial, sans-serif;">
+                    <h3 style="margin: 0 0 10px; color: #667eea;">Device: ${data.deviceId}</h3>
+                    <p style="margin: 5px 0;"><strong>Latitude:</strong> ${data.latitude}</p>
+                    <p style="margin: 5px 0;"><strong>Longitude:</strong> ${data.longitude}</p>
+                    ${data.speed ? `<p style="margin: 5px 0;"><strong>Speed:</strong> ${data.speed} km/h</p>` : ''}
+                    ${data.battery ? `<p style="margin: 5px 0;"><strong>Battery:</strong> ${data.battery}%</p>` : ''}
+                    <p style="margin: 5px 0; color: #999; font-size: 12px;">
+                        ${new Date(data.timestamp).toLocaleString('id-ID')}
+                    </p>
+                </div>
+            `;
+        }
+
+        function updateDeviceList() {
+            const grid = document.getElementById('deviceGrid');
+            grid.innerHTML = '';
+
+            deviceData.forEach((data, deviceId) => {
+                const card = document.createElement('div');
+                card.className = 'device-card';
+                
+                const date = new Date(data.timestamp).toLocaleString('id-ID');
+                
+                card.innerHTML = `
+                    <div class="device-id">
+                        <span class="status-indicator status-online"></span>
+                        ${data.deviceId}
+                    </div>
+                    <div class="device-info">
+                        <div>📍 Lat: ${data.latitude}, Lng: ${data.longitude}</div>
+                        ${data.speed ? `<div>⚡ Speed: ${data.speed} km/h</div>` : ''}
+                        ${data.battery ? `<div>🔋 Battery: ${data.battery}%</div>` : ''}
+                        ${data.altitude ? `<div>🏔️ Altitude: ${data.altitude} m</div>` : ''}
+                    </div>
+                    <div class="timestamp">Last update: ${date}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function updateStats() {
+            // Fetch stats from API
+            fetch('/api/gps/stats')
+                .then(res => res.json())
+                .then(response => {
+                    if (response.success) {
+                        document.getElementById('activeDevices').textContent = response.data.activeDevices;
+                        document.getElementById('totalRecords').textContent = response.data.totalRecords;
+                        
+                        const uptime = Math.floor(response.data.uptime);
+                        const hours = Math.floor(uptime / 3600);
+                        const minutes = Math.floor((uptime % 3600) / 60);
+                        const seconds = uptime % 60;
+                        
+                        let uptimeStr = '';
+                        if (hours > 0) uptimeStr += `${hours}h `;
+                        if (minutes > 0) uptimeStr += `${minutes}m `;
+                        uptimeStr += `${seconds}s`;
+                        
+                        document.getElementById('uptime').textContent = uptimeStr;
+                    }
+                })
+                .catch(err => console.error('Error fetching stats:', err));
+        }
+
+        // Refresh stats every 5 seconds
+        setInterval(updateStats, 5000);
+
+        // Auto-refresh stats on load
+        updateStats();
+    </script>
+</body>
+</html>

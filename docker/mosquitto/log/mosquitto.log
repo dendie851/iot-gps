@@ -1,0 +1,25 @@
+1785602794: mosquitto version 2.0.18 starting
+1785602794: Config loaded from /mosquitto/config/mosquitto.conf.
+1785602794: Opening ipv4 listen socket on port 1883.
+1785602794: Opening ipv6 listen socket on port 1883.
+1785602794: Opening websockets listen socket on port 9001.
+1785602794: mosquitto version 2.0.18 running
+1785602795: New connection from 172.19.0.3:33646 on port 1883.
+1785602795: New client connected from 172.19.0.3:33646 as backend-server-3c8fde (p2, c1, k60).
+1785603277: New connection from 172.19.0.1:48116 on port 1883.
+1785603277: New client connected from 172.19.0.1:48116 as mqtt-explorer-ac36c815 (p2, c1, k60).
+1785727831: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785729632: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785731724: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785733525: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785738917: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785740718: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785742791: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785744809: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785748969: Client backend-server-3c8fde closed its connection.
+1785748972: New connection from 172.19.0.3:54508 on port 1883.
+1785748972: New client connected from 172.19.0.3:54508 as backend-server-669b58 (p2, c1, k60).
+1785749087: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785769400: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785773208: Saving in-memory database to /mosquitto/data/mosquitto.db.
+1785775341: Saving in-memory database to /mosquitto/data/mosquitto.db.

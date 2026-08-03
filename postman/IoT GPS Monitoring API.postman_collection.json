@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "8f116564-952e-4d8d-8c05-8c3b8f27c0bb",
+    "name": "IoT GPS Monitoring API",
+    "description": "Collection untuk testing IoT GPS Monitoring System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11442516",
+    "_collection_link": "https://go.postman.co/collection/11442516-8f116564-952e-4d8d-8c05-8c3b8f27c0bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Latest GPS Data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/gps/latest",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "gps",
+            "latest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get GPS Data by Device ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/gps/device/device-001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "gps",
+            "device",
+            "device-001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get GPS History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/gps/history?deviceId=device-001&limit=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "gps",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "deviceId",
+              "value": "device-001"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/gps/stats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "gps",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Publish GPS Data via MQTT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceId\": \"device-001\",\n  \"latitude\": -6.2088,\n  \"longitude\": 106.8456,\n  \"speed\": 45.5,\n  \"battery\": 85,\n  \"altitude\": 10\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/gps/publish",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "gps",
+            "publish"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
