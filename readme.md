@@ -2,8 +2,6 @@
 
 Welcome to the **IoT GPS Tracking and Monitoring System** project! This project demonstrates an end-to-end IoT solution that captures real-time location data using an ESP32 microcontroller and a NEO-6M GPS module, transmits it securely, processes it on a backend server, and presents it through a dynamic web frontend dashboard.
 
-
-
 ## Table of Contents
 - [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system)
   - [Table of Contents](#table-of-contents)
@@ -72,82 +70,7 @@ To bring this project to life, two key hardware components work together seamles
 ### 2.1 High-Level Architecture
 The complete system flow and structural design are documented in `design/architecture.png`.
 
-
-# IoT GPS Tracking and Monitoring System
-
-Welcome to the **IoT GPS Tracking and Monitoring System** project! This project demonstrates an end-to-end IoT solution that captures real-time location data using an ESP32 microcontroller and a NEO-6M GPS module, transmits it securely, processes it on a backend server, and presents it through a dynamic web frontend dashboard.
-
-
-
-## Table of Contents
-- [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system)
-  - [Table of Contents](#table-of-contents)
-  - [1. Introduction \& Storytelling](#1-introduction--storytelling)
-    - [1.1 The Power and Benefits of GPS](#11-the-power-and-benefits-of-gps)
-    - [1.2 Types of Satellites and GNSS Constellations](#12-types-of-satellites-and-gnss-constellations)
-    - [1.3 GNSS Used in This Project](#13-gnss-used-in-this-project)
-    - [1.4 The Hardware Duo: ESP32 \& NEO-6M GPS Module](#14-the-hardware-duo-esp32--neo-6m-gps-module)
-  - [2. System Architecture](#2-system-architecture)
-    - [2.1 High-Level Architecture](#21-high-level-architecture)
-- [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system-1)
-  - [Table of Contents](#table-of-contents-1)
-  - [1. Introduction \& Storytelling](#1-introduction--storytelling-1)
-    - [1.1 The Power and Benefits of GPS](#11-the-power-and-benefits-of-gps-1)
-    - [1.2 Types of Satellites and GNSS Constellations](#12-types-of-satellites-and-gnss-constellations-1)
-    - [1.3 GNSS Used in This Project](#13-gnss-used-in-this-project-1)
-    - [1.4 The Hardware Duo: ESP32 \& NEO-6M GPS Module](#14-the-hardware-duo-esp32--neo-6m-gps-module-1)
-  - [2. System Architecture](#2-system-architecture-1)
-    - [2.1 High-Level Architecture](#21-high-level-architecture-1)
-    - [2.2 Architecture Breakdown](#22-architecture-breakdown)
-    - [3.2 Detailed Module Explanation](#32-detailed-module-explanation)
-  - [4. Implementation Evidence \& Screenshots](#4-implementation-evidence--screenshots)
-    - [4.1 System Deployment (`ss/1-deployment.png`)](#41-system-deployment-ss1-deploymentpng)
-    - [4.2 TinyGPS++ Library Integration (`ss/2-arduino-lib-tiny-gps-plus.png`)](#42-tinygps-library-integration-ss2-arduino-lib-tiny-gps-pluspng)
-    - [4.3 Waiting for GPS Satellite Fix (`ss/3-arduino-waiting-posistion-gps-satelit-png.png`)](#43-waiting-for-gps-satellite-fix-ss3-arduino-waiting-posistion-gps-satelit-pngpng)
-    - [4.4 Successful Satellite Position Acquisition (`ss/4-arduino-success-get-gps-satelit-png.png`)](#44-successful-satellite-position-acquisition-ss4-arduino-success-get-gps-satelit-pngpng)
-    - [4.5 Telemetry Data MQTT Publishing (`ss/5-mqtt-publish.png`)](#45-telemetry-data-mqtt-publishing-ss5-mqtt-publishpng)
-    - [4.6 Web Socket Real-Time Map Location (`ss/6-mapping-map-location-gps-with-show-websocket.png`)](#46-web-socket-real-time-map-location-ss6-mapping-map-location-gps-with-show-websocketpng)
-    - [4.7 Interactive Map Interface (`ss/7-mapping-map-location-gps.png`)](#47-interactive-map-interface-ss7-mapping-map-location-gpspng)
-    - [4.8 Physical GPS Prototype Setup (`ss/8-prototype-gps.jpg`)](#48-physical-gps-prototype-setup-ss8-prototype-gpsjpg)
-    - [4.9 Postman API Test - Send Coordinates (`ss/9-postmant-test-via-send-publish-coordinate.png`)](#49-postman-api-testsend-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
-    - [4.10 Postman API Test - Device Position History (`10-postmant-test-list-history-position-device.png`)](#410-postman-api-testdevice-position-history-10-postmant-test-list-history-position-devicepng)
-    - [4.11 Postman API Test - List All Registered Devices (`11-postmant-test-ist-all-device.png`)](#411-postman-api-testlist-all-registered-devices-11-postmant-test-ist-all-devicepng)
-
-
-
-## 1. Introduction & Storytelling
-
-### 1.1 The Power and Benefits of GPS
-Imagine a world where you could never get lost, where logistics companies know the exact second a delivery truck will arrive, and where loved ones or valuable assets can be located instantly anywhere on Earth. This is the magic of the **Global Positioning System (GPS)**.
-
-GPS has revolutionized modern life. It powers emergency response systems (EMS) to find people in distress, enables precision agriculture to optimize crop yield, helps fleet managers track thousands of vehicles in real time, and allows everyday people to navigate unfamiliar cities effortlessly. By combining low-cost microcontrollers with GPS technology, we can build custom tracking devices for personal vehicles, pet collars, logistics containers, or smart wearables.
-
-### 1.2 Types of Satellites and GNSS Constellations
-GPS is part of a broader umbrella term known as **GNSS (Global Navigation Satellite System)**. Around the Earth, several satellite constellations orbit in Medium Earth Orbit (MEO) to provide global positioning coverage:
-
-1. **GPS (USA):** The pioneer system operated by the United States Space Force, consisting of 30+ operational satellites broadcasting microwave signals globally.
-2. **GLONASS (Russia):** Russia's global navigation satellite system providing full global coverage.
-3. **Galileo (European Union):** The EU's highly precise civilian-operated satellite navigation network.
-4. **BeiDou (China):** China's satellite navigation system featuring global coverage with high positioning accuracy.
-5. **QZSS (Japan) & NavIC (India):** Regional satellite navigation systems designed to boost accuracy in specific geographical zones.
-
-### 1.3 GNSS Used in This Project
-This project utilizes the **GPS (Navstar)** constellation supported by the u-blox NEO-6M module. The module receives signals from visible orbiting GPS satellites, measures the time delay of radio signals sent from at least 4 satellites, and calculates its exact latitude, longitude, altitude, and UTC timestamp using 3D trilateration.
-
-### 1.4 The Hardware Duo: ESP32 & NEO-6M GPS Module
-To bring this project to life, two key hardware components work together seamlessly:
-
-- **u-blox NEO-6M GPS Module:** A compact, low-cost, high-performance GPS receiver equipped with an onboard EEPROM and ceramic patch antenna. It parses NMEA sentence strings (e.g., `$GPRMC`, `$GPGGA`) over UART serial interface at a baud rate of 9600.
-- **ESP32 Microcontroller:** A powerful, dual-core 32-bit Wi-Fi and Bluetooth-enabled microcontroller. The ESP32 reads raw NMEA data from the NEO-6M via UART, parses the latitude/longitude using libraries (such as TinyGPS++), formats the spatial data into JSON payloads, and transmits it wirelessly over Wi-Fi/MQTT.
-
-
-
-## 2. System Architecture
-
-### 2.1 High-Level Architecture
-The complete system flow and structural design are documented in `design/architecture.png`.
-
-(`design/architecture.png`)
+(`ss/architecture.png`)
 
 ### 2.2 Architecture Breakdown
 1. **Edge Sensing Layer:** The **NEO-6M GPS Module** continuously captures RF signals from GPS satellites in orbit and calculates geographic coordinates.
@@ -155,6 +78,7 @@ The complete system flow and structural design are documented in `design/archite
 3. **Message Broker Layer:** An **Eclipse Mosquitto MQTT Broker** hosted inside Docker acts as the central message queue, efficiently routing real-time telemetry messages.
 4. **Application Server Layer:** A **Node.js (Express)** application subscribes to the MQTT topics, processes incoming location updates, exposes RESTful API endpoints for historical logs, and manages live web sockets.
 5. **Reverse Proxy & Web Dashboard Layer:** **Nginx** acts as a reverse proxy with SSL support, ser
+
 
 ### 3.2 Detailed Module Explanation
 
