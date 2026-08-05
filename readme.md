@@ -12,29 +12,20 @@ Welcome to the **IoT GPS Tracking and Monitoring System** project! This project 
     - [1.4 The Hardware Duo: ESP32 \& NEO-6M GPS Module](#14-the-hardware-duo-esp32--neo-6m-gps-module)
   - [2. System Architecture](#2-system-architecture)
     - [2.1 High-Level Architecture](#21-high-level-architecture)
-- [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system-1)
-  - [Table of Contents](#table-of-contents-1)
-  - [1. Introduction \& Storytelling](#1-introduction--storytelling-1)
-    - [1.1 The Power and Benefits of GPS](#11-the-power-and-benefits-of-gps-1)
-    - [1.2 Types of Satellites and GNSS Constellations](#12-types-of-satellites-and-gnss-constellations-1)
-    - [1.3 GNSS Used in This Project](#13-gnss-used-in-this-project-1)
-    - [1.4 The Hardware Duo: ESP32 \& NEO-6M GPS Module](#14-the-hardware-duo-esp32--neo-6m-gps-module-1)
-  - [2. System Architecture](#2-system-architecture-1)
-    - [2.1 High-Level Architecture](#21-high-level-architecture-1)
     - [2.2 Architecture Breakdown](#22-architecture-breakdown)
     - [3.2 Detailed Module Explanation](#32-detailed-module-explanation)
   - [4. Implementation Evidence \& Screenshots](#4-implementation-evidence--screenshots)
-    - [4.1 System Deployment ](#41-system-deployment-ss1-deploymentpng)
-    - [4.2 TinyGPS++ Library Integration ](#42-tinygps-library-integration-ss2-arduino-lib-tiny-gps-pluspng)
-    - [4.3 Waiting for GPS Satellite Fix ](#43-waiting-for-gps-satellite-fix-ss3-arduino-waiting-posistion-gps-satelit-pngpng)
-    - [4.4 Successful Satellite Position Acquisition ](#44-successful-satellite-position-acquisition-ss4-arduino-success-get-gps-satelit-pngpng)
-    - [4.5 Telemetry Data MQTT Publishing ](#45-telemetry-data-mqtt-publishing-ss5-mqtt-publishpng)
-    - [4.6 Web Socket Real-Time Map Location ](#46-web-socket-real-time-map-location-ss6-mapping-map-location-gps-with-show-websocketpng)
-    - [4.7 Interactive Map Interface ](#47-interactive-map-interface-ss7-mapping-map-location-gpspng)
-    - [4.8 Physical GPS Prototype Setup ](#48-physical-gps-prototype-setup-ss8-prototype-gpsjpg)
-    - [4.9 Postman API Test - Send Coordinates ](#49-postman-api-testsend-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
-    - [4.10 Postman API Test - Device Position History ](#410-postman-api-testdevice-position-history-10-postmant-test-list-history-position-devicepng)
-    - [4.11 Postman API Test - List All Registered Devices ](#411-postman-api-testlist-all-registered-devices-11-postmant-test-ist-all-devicepng)
+    - [4.1 System Deployment (`ss/1-deployment.png`)](#41-system-deployment-ss1-deploymentpng)
+    - [4.2 TinyGPS++ Library Integration (`ss/2-arduino-lib-tiny-gps-plus.png`)](#42-tinygps-library-integration-ss2-arduino-lib-tiny-gps-pluspng)
+    - [4.3 Waiting for GPS Satellite Fix (`ss/3-arduino-waiting-posistion-gps-satelit-png.png`)](#43-waiting-for-gps-satellite-fix-ss3-arduino-waiting-posistion-gps-satelit-pngpng)
+    - [4.4 Successful Satellite Position Acquisition (`ss/4-arduino-success-get-gps-satelit-png.png`)](#44-successful-satellite-position-acquisition-ss4-arduino-success-get-gps-satelit-pngpng)
+    - [4.5 Telemetry Data MQTT Publishing (`ss/5-mqtt-publish.png`)](#45-telemetry-data-mqtt-publishing-ss5-mqtt-publishpng)
+    - [4.6 Web Socket Real-Time Map Location (`ss/6-mapping-map-location-gps-with-show-websocket.png`)](#46-web-socket-real-time-map-location-ss6-mapping-map-location-gps-with-show-websocketpng)
+    - [4.7 Interactive Map Interface (`ss/7-mapping-map-location-gps.png`)](#47-interactive-map-interface-ss7-mapping-map-location-gpspng)
+    - [4.8 Physical GPS Prototype Setup (`ss/8-prototype-gps.jpg`)](#48-physical-gps-prototype-setup-ss8-prototype-gpsjpg)
+    - [4.9 Postman API Test - Send Coordinates (`ss/9-postmant-test-via-send-publish-coordinate.png`)](#49-postman-api-test---send-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
+    - [4.10 Postman API Test - Device Position History (`10-postmant-test-list-history-position-device.png`)](#410-postman-api-test---device-position-history-10-postmant-test-list-history-position-devicepng)
+    - [4.11 Postman API Test - List All Registered Devices (`11-postmant-test-ist-all-device.png`)](#411-postman-api-test---list-all-registered-devices-11-postmant-test-ist-all-devicepng)
 
 
 
@@ -68,9 +59,8 @@ To bring this project to life, two key hardware components work together seamles
 ## 2. System Architecture
 
 ### 2.1 High-Level Architecture
-The complete system flow and structural design are documented in `design/architecture.png`.
 
-(`design/architecture.png`)
+![Architecture Design](design/architecture.png)
 
 ### 2.2 Architecture Breakdown
 1. **Edge Sensing Layer:** The **NEO-6M GPS Module** continuously captures RF signals from GPS satellites in orbit and calculates geographic coordinates.
