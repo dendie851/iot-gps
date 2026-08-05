@@ -70,7 +70,7 @@ To bring this project to life, two key hardware components work together seamles
 ### 2.1 High-Level Architecture
 The complete system flow and structural design are documented in `design/architecture.png`.
 
-(`ss/architecture.png`)
+(`design/architecture.png`)
 
 ### 2.2 Architecture Breakdown
 1. **Edge Sensing Layer:** The **NEO-6M GPS Module** continuously captures RF signals from GPS satellites in orbit and calculates geographic coordinates.
