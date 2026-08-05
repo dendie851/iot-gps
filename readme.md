@@ -2,7 +2,7 @@
 
 Welcome to the **IoT GPS Tracking and Monitoring System** project! This project demonstrates an end-to-end IoT solution that captures real-time location data using an ESP32 microcontroller and a NEO-6M GPS module, transmits it securely, processes it on a backend server, and presents it through a dynamic web frontend dashboard.
 
----
+
 
 ## Table of Contents
 - [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system)
@@ -34,11 +34,11 @@ Welcome to the **IoT GPS Tracking and Monitoring System** project! This project 
     - [4.6 Web Socket Real-Time Map Location ](#46-web-socket-real-time-map-location-ss6-mapping-map-location-gps-with-show-websocketpng)
     - [4.7 Interactive Map Interface ](#47-interactive-map-interface-ss7-mapping-map-location-gpspng)
     - [4.8 Physical GPS Prototype Setup ](#48-physical-gps-prototype-setup-ss8-prototype-gpsjpg)
-    - [4.9 Postman API Test - Send Coordinates ](#49-postman-api-test---send-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
-    - [4.10 Postman API Test - Device Position History ](#410-postman-api-test---device-position-history-10-postmant-test-list-history-position-devicepng)
-    - [4.11 Postman API Test - List All Registered Devices ](#411-postman-api-test---list-all-registered-devices-11-postmant-test-ist-all-devicepng)
+    - [4.9 Postman API Test - Send Coordinates ](#49-postman-api-testsend-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
+    - [4.10 Postman API Test - Device Position History ](#410-postman-api-testdevice-position-history-10-postmant-test-list-history-position-devicepng)
+    - [4.11 Postman API Test - List All Registered Devices ](#411-postman-api-testlist-all-registered-devices-11-postmant-test-ist-all-devicepng)
 
----
+
 
 ## 1. Introduction & Storytelling
 
@@ -65,7 +65,7 @@ To bring this project to life, two key hardware components work together seamles
 - **u-blox NEO-6M GPS Module:** A compact, low-cost, high-performance GPS receiver equipped with an onboard EEPROM and ceramic patch antenna. It parses NMEA sentence strings (e.g., `$GPRMC`, `$GPGGA`) over UART serial interface at a baud rate of 9600.
 - **ESP32 Microcontroller:** A powerful, dual-core 32-bit Wi-Fi and Bluetooth-enabled microcontroller. The ESP32 reads raw NMEA data from the NEO-6M via UART, parses the latitude/longitude using libraries (such as TinyGPS++), formats the spatial data into JSON payloads, and transmits it wirelessly over Wi-Fi/MQTT.
 
----
+
 
 ## 2. System Architecture
 
@@ -77,7 +77,7 @@ The complete system flow and structural design are documented in `design/archite
 
 Welcome to the **IoT GPS Tracking and Monitoring System** project! This project demonstrates an end-to-end IoT solution that captures real-time location data using an ESP32 microcontroller and a NEO-6M GPS module, transmits it securely, processes it on a backend server, and presents it through a dynamic web frontend dashboard.
 
----
+
 
 ## Table of Contents
 - [IoT GPS Tracking and Monitoring System](#iot-gps-tracking-and-monitoring-system)
@@ -109,11 +109,11 @@ Welcome to the **IoT GPS Tracking and Monitoring System** project! This project 
     - [4.6 Web Socket Real-Time Map Location (`ss/6-mapping-map-location-gps-with-show-websocket.png`)](#46-web-socket-real-time-map-location-ss6-mapping-map-location-gps-with-show-websocketpng)
     - [4.7 Interactive Map Interface (`ss/7-mapping-map-location-gps.png`)](#47-interactive-map-interface-ss7-mapping-map-location-gpspng)
     - [4.8 Physical GPS Prototype Setup (`ss/8-prototype-gps.jpg`)](#48-physical-gps-prototype-setup-ss8-prototype-gpsjpg)
-    - [4.9 Postman API Test - Send Coordinates (`ss/9-postmant-test-via-send-publish-coordinate.png`)](#49-postman-api-test---send-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
-    - [4.10 Postman API Test - Device Position History (`10-postmant-test-list-history-position-device.png`)](#410-postman-api-test---device-position-history-10-postmant-test-list-history-position-devicepng)
-    - [4.11 Postman API Test - List All Registered Devices (`11-postmant-test-ist-all-device.png`)](#411-postman-api-test---list-all-registered-devices-11-postmant-test-ist-all-devicepng)
+    - [4.9 Postman API Test - Send Coordinates (`ss/9-postmant-test-via-send-publish-coordinate.png`)](#49-postman-api-testsend-coordinates-ss9-postmant-test-via-send-publish-coordinatepng)
+    - [4.10 Postman API Test - Device Position History (`10-postmant-test-list-history-position-device.png`)](#410-postman-api-testdevice-position-history-10-postmant-test-list-history-position-devicepng)
+    - [4.11 Postman API Test - List All Registered Devices (`11-postmant-test-ist-all-device.png`)](#411-postman-api-testlist-all-registered-devices-11-postmant-test-ist-all-devicepng)
 
----
+
 
 ## 1. Introduction & Storytelling
 
@@ -140,7 +140,7 @@ To bring this project to life, two key hardware components work together seamles
 - **u-blox NEO-6M GPS Module:** A compact, low-cost, high-performance GPS receiver equipped with an onboard EEPROM and ceramic patch antenna. It parses NMEA sentence strings (e.g., `$GPRMC`, `$GPGGA`) over UART serial interface at a baud rate of 9600.
 - **ESP32 Microcontroller:** A powerful, dual-core 32-bit Wi-Fi and Bluetooth-enabled microcontroller. The ESP32 reads raw NMEA data from the NEO-6M via UART, parses the latitude/longitude using libraries (such as TinyGPS++), formats the spatial data into JSON payloads, and transmits it wirelessly over Wi-Fi/MQTT.
 
----
+
 
 ## 2. System Architecture
 
@@ -179,7 +179,7 @@ The complete system flow and structural design are documented in `design/archite
 
 - **`docker-compose.yml`**: Central orchestration file that launches and connects all containerized services (Mosquitto Broker, Express Backend, Nginx Web Server) in isolated networks with simple execution (`docker-compose up -d`).
 
----
+
 
 ## 4. Implementation Evidence & Screenshots
 
