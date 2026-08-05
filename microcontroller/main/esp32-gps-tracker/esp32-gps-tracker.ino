@@ -8,8 +8,8 @@
  * - Antenna GPS
  * 
  * Koneksi:
- * - GPS TX -> ESP32 GPIO 16 (RX2)
- * - GPS RX -> ESP32 GPIO 17 (TX2)
+ * - GPS TX -> ESP32 GPIO 12 (RX)
+ * - GPS RX -> ESP32 GPIO 13 (TX)
  * - GPS VCC -> 5V
  * - GPS GND -> GND
  */
@@ -24,7 +24,7 @@ const char* ssid = "PutriTunggal";
 const char* password = "uu311009";
 
 // ==================== KONFIGURASI MQTT ====================
-const char* mqtt_server = "broker.hivemq.com";
+const char* mqtt_server = "192.168.100.35";
 const int mqtt_port = 1883;
 const char* mqtt_topic = "gps/coordinates";
 const char* device_id = "esp32-gps-002"; 
@@ -33,7 +33,7 @@ const char* device_id = "esp32-gps-002";
 static const uint32_t GPSBaud = 9600;
 TinyGPSPlus gps;
 
-// Hardware Serial untuk GPS (RX2=GPIO16, TX2=GPIO17)
+// Hardware Serial untuk GPS (RX=GPIO12, TX=GPIO13)
 HardwareSerial gpsSerial(2);
 
 // ==================== GLOBAL VARIABLES ====================
@@ -54,8 +54,8 @@ void setup() {
   Serial.println("=================================");
 
   // Initialize GPS Serial
-  gpsSerial.begin(GPSBaud, SERIAL_8N1, 16, 17);
-  Serial.println("GPS Serial initialized at 9600 baud");
+  gpsSerial.begin(GPSBaud, SERIAL_8N1, 12, 13);
+  Serial.println("GPS Serial initialized at 9600 baud (RX=12, TX=13)");
 
   // Initialize WiFi
   setupWiFi();
@@ -101,7 +101,13 @@ void loop() {
       publishGPSData();
     } else {
       Serial.print("Waiting for GPS fix... Satellites tracked: ");
-      Serial.println(gps.satellites.value());
+      Serial.print(gps.satellites.value());
+      Serial.print(" | Characters received from GPS: ");
+      Serial.println(gps.charsProcessed());
+      
+      if (gps.charsProcessed() == 0) {
+        Serial.println("  [WARNING] No data received from GPS module. Please check RX/TX wiring!");
+      }
     }
   }
 }
